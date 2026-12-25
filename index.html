@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -19,7 +18,7 @@ nav a:hover{color:#a78bfa}
 .hero h1{font-size:clamp(36px,7vw,58px);margin-bottom:20px}
 .hero h1 span{color:#a78bfa}
 .hero p{max-width:650px;margin:0 auto 30px;color:#c4c4d8;line-height:1.8}
-.btn{display:inline-block;padding:14px 27px;border-radius:30px;background:#8b5cf6;color:white;text-decoration:none;font-weight:bold}
+.btn{display:inline-block;padding:14px 27px;border-radius:30px;background:#8b5cf6;color:white;text-decoration:none;font-weight:bold;border:0;cursor:pointer}
 .btn:hover{background:#7041d5}
 section{padding:75px 7%;text-align:center}
 section h2{font-size:34px;margin-bottom:15px}
@@ -33,17 +32,23 @@ section h2{font-size:34px;margin-bottom:15px}
 .tag{display:inline-block;color:#c4b5fd;background:#30205e;padding:6px 12px;border-radius:20px;font-size:11px;margin-top:18px}
 .about{background:#101020}
 .about p{max-width:700px;margin:20px auto;color:#c4c4d8;line-height:1.9}
-.plans .card{text-align:center}
+.plans .card,.credits .card{text-align:center}
 .price{font-size:32px;font-weight:bold;margin:20px 0;color:#a78bfa}
-.plan-list{color:#c4c4d8;line-height:2.1;list-style:none;margin-bottom:20px}
+.plan-list{color:#c4c4d8;line-height:2.1;list-style:none;margin-bottom:20px;font-size:14px}
+.featured{border-color:#8b5cf6;box-shadow:0 0 22px #8b5cf633}
+.popular{background:#8b5cf6;color:white;padding:6px 13px;border-radius:20px;font-size:11px}
+.plan-button{margin-top:12px;width:100%;text-align:center}
+.credits{background:#101020}
+.credit-price{font-size:26px;color:#a78bfa;font-weight:bold;margin:15px 0}
+.note{color:#aaaac2;font-size:12px;line-height:1.7;margin-top:25px}
 .contact{background:#121020}
 .whatsapp{background:#25D366;color:white}
 .whatsapp:hover{background:#128C7E}
-footer{text-align:center;padding:30px;color:#8888a0;font-size:13px}
+footer{text-align:center;padding:30px;color:#8888a0;font-size:13px;line-height:2}
 @media(max-width:600px){
 header{justify-content:center}
-nav{justify-content:center}
-nav a{font-size:13px}
+nav{justify-content:center;gap:12px}
+nav a{font-size:12px}
 .hero{padding:85px 18px}
 section{padding:60px 6%}
 section h2{font-size:28px}
@@ -60,6 +65,7 @@ section h2{font-size:28px}
 <a href="#platform">Platform</a>
 <a href="#about">About</a>
 <a href="#plans">Membership</a>
+<a href="#credits">Credits</a>
 <a href="#contact">Contact</a>
 </nav>
 </header>
@@ -144,30 +150,91 @@ accessible to everyone.
 <div class="grid">
 
 <div class="card">
-<h3>Free Plan</h3>
-<div class="price">FREE</div>
+<h3>FREE PLAN</h3>
+<div class="price">Rs. 0</div>
 <ul class="plan-list">
-<li>Basic platform access</li>
-<li>Free learning resources</li>
-<li>Basic digital tools</li>
-<li>Community support</li>
+<li>✓ Free account</li>
+<li>✓ Basic platform access</li>
+<li>✓ Basic learning resources</li>
+<li>✓ Community access</li>
+<li>✓ Credits available for purchase</li>
 </ul>
-<span class="tag">Free Membership</span>
+<a class="btn plan-button" href="https://wa.me/923705895724?text=Hello%20ONEVERSE%2C%20I%20want%20to%20know%20about%20Free%20Membership.">Get Started</a>
+</div>
+
+<div class="card featured">
+<span class="popular">POPULAR</span>
+<h3>PREMIUM MONTHLY</h3>
+<div class="price">Rs. 499<small style="font-size:14px;color:#aaa"> / month</small></div>
+<ul class="plan-list">
+<li>✓ Advanced platform access</li>
+<li>✓ Premium learning resources</li>
+<li>✓ Advanced features</li>
+<li>✓ Priority support</li>
+<li>✓ Credits available for purchase</li>
+</ul>
+<a class="btn plan-button" href="https://wa.me/923705895724?text=Hello%20ONEVERSE%2C%20I%20am%20interested%20in%20Premium%20Monthly%20Membership.">Choose Monthly</a>
 </div>
 
 <div class="card">
-<h3>Premium Plan</h3>
-<div class="price">Coming Soon</div>
+<h3>PREMIUM YEARLY</h3>
+<div class="price">Rs. 4,999<small style="font-size:14px;color:#aaa"> / year</small></div>
 <ul class="plan-list">
-<li>Advanced AI tools</li>
-<li>Premium learning resources</li>
-<li>Advanced features</li>
-<li>Priority support</li>
+<li>✓ All Premium benefits</li>
+<li>✓ 12 months access</li>
+<li>✓ Better annual value</li>
+<li>✓ Priority support</li>
+<li>✓ Credits available for purchase</li>
 </ul>
-<span class="tag">Premium Membership</span>
+<a class="btn plan-button" href="https://wa.me/923705895724?text=Hello%20ONEVERSE%2C%20I%20am%20interested%20in%20Premium%20Yearly%20Membership.">Choose Yearly</a>
 </div>
 
 </div>
+<p class="note">Membership purchases will be available after the payment system is launched. Contact us for information.</p>
+</section>
+
+<section class="credits" id="credits">
+<h2>ONEVERSE Credits</h2>
+<p class="subtitle">Purchase credits and use them for supported digital services.</p>
+
+<div class="grid">
+
+<div class="card">
+<h3>Starter Pack</h3>
+<div class="credit-price">100 Credits</div>
+<div class="price">Rs. 99</div>
+<a class="btn plan-button" href="https://wa.me/923705895724?text=I%20want%20to%20buy%20100%20ONEVERSE%20Credits.">Buy Credits</a>
+</div>
+
+<div class="card">
+<h3>Value Pack</h3>
+<div class="credit-price">500 Credits</div>
+<div class="price">Rs. 399</div>
+<a class="btn plan-button" href="https://wa.me/923705895724?text=I%20want%20to%20buy%20500%20ONEVERSE%20Credits.">Buy Credits</a>
+</div>
+
+<div class="card featured">
+<span class="popular">POPULAR</span>
+<h3>Pro Pack</h3>
+<div class="credit-price">1,000 Credits</div>
+<div class="price">Rs. 699</div>
+<a class="btn plan-button" href="https://wa.me/923705895724?text=I%20want%20to%20buy%201000%20ONEVERSE%20Credits.">Buy Credits</a>
+</div>
+
+<div class="card">
+<h3>Mega Pack</h3>
+<div class="credit-price">5,000 Credits</div>
+<div class="price">Rs. 2,999</div>
+<a class="btn plan-button" href="https://wa.me/923705895724?text=I%20want%20to%20buy%205000%20ONEVERSE%20Credits.">Buy Credits</a>
+</div>
+
+</div>
+
+<p class="note">
+Credits are purchased separately by Free and Premium members.
+Unused credits expire monthly and do not carry forward.
+Credit purchases and automatic expiry will be activated with the wallet and payment system.
+</p>
 </section>
 
 <section class="contact" id="contact">
