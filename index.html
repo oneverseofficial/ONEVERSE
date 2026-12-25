@@ -1,57 +1,55 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ONEVERSE | All-in-One Digital Platform</title>
-<meta name="description" content="ONEVERSE - AI, technology, creative design, learning and digital business solutions.">
+<title>ONEVERSE | Digital Universe</title>
+<meta name="description" content="ONEVERSE - Your all-in-one digital platform.">
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
 body{font-family:Arial,sans-serif;background:#080812;color:white}
-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;padding:20px 7%;background:#101020;position:sticky;top:0;z-index:10}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;padding:20px 6%;background:#101020;position:sticky;top:0;z-index:10}
 .logo{font-size:27px;font-weight:bold;color:#a78bfa}
-nav{display:flex;gap:18px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;font-size:14px}
+nav{display:flex;gap:14px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:13px}
 nav a:hover{color:#a78bfa}
-.hero{text-align:center;padding:110px 20px;background:radial-gradient(ellipse at top,#39246d,#080812 70%)}
+.hero{text-align:center;padding:100px 20px;background:radial-gradient(ellipse at top,#39246d,#080812 70%)}
 .hero h1{font-size:clamp(36px,7vw,58px);margin-bottom:20px}
 .hero h1 span{color:#a78bfa}
-.hero p{max-width:650px;margin:0 auto 30px;color:#c4c4d8;line-height:1.8}
-.btn{display:inline-block;padding:14px 27px;border-radius:30px;background:#8b5cf6;color:white;text-decoration:none;font-weight:bold;border:0;cursor:pointer}
+.hero p,.subtitle{color:#c4c4d8;line-height:1.8}
+.hero p{max-width:650px;margin:0 auto 30px}
+.btn{display:inline-block;padding:13px 25px;border-radius:30px;background:#8b5cf6;color:white;text-decoration:none;font-weight:bold;border:0;cursor:pointer}
 .btn:hover{background:#7041d5}
-section{padding:75px 7%;text-align:center}
-section h2{font-size:34px;margin-bottom:15px}
-.subtitle{color:#aaaac2;margin-bottom:38px;line-height:1.7}
+section{padding:70px 7%;text-align:center}
+section h2{font-size:32px;margin-bottom:15px}
+.subtitle{margin-bottom:35px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.card{background:#141426;border:1px solid #292943;padding:30px 22px;border-radius:18px;text-align:left;transition:.3s}
-.card:hover{transform:translateY(-5px);border-color:#8b5cf6}
-.card .symbol{font-size:35px;margin-bottom:18px}
-.card h3{color:#b9a0ff;margin-bottom:13px}
-.card p{color:#bdbdd0;line-height:1.7;font-size:14px}
+.card,.dash-card{background:#141426;border:1px solid #292943;padding:27px 22px;border-radius:18px;text-align:left;transition:.3s}
+.card:hover,.dash-card:hover{transform:translateY(-5px);border-color:#8b5cf6}
+.symbol{font-size:35px;margin-bottom:15px}
+.card h3,.dash-card h3{color:#b9a0ff;margin-bottom:13px}
+.card p,.dash-card p{color:#bdbdd0;line-height:1.7;font-size:14px}
 .tag{display:inline-block;color:#c4b5fd;background:#30205e;padding:6px 12px;border-radius:20px;font-size:11px;margin-top:18px}
-.about{background:#101020}
-.about p{max-width:700px;margin:20px auto;color:#c4c4d8;line-height:1.9}
-.plans .card,.credits .card{text-align:center}
+.dashboard,.credits,.about{background:#101020}
+.dash-number{font-size:28px;color:#a78bfa;font-weight:bold;margin:12px 0}
 .price{font-size:32px;font-weight:bold;margin:20px 0;color:#a78bfa}
 .plan-list{color:#c4c4d8;line-height:2.1;list-style:none;margin-bottom:20px;font-size:14px}
 .featured{border-color:#8b5cf6;box-shadow:0 0 22px #8b5cf633}
-.popular{background:#8b5cf6;color:white;padding:6px 13px;border-radius:20px;font-size:11px}
+.popular{background:#8b5cf6;padding:6px 13px;border-radius:20px;font-size:11px}
 .plan-button{margin-top:12px;width:100%;text-align:center}
-.credits{background:#101020}
 .credit-price{font-size:26px;color:#a78bfa;font-weight:bold;margin:15px 0}
+.about p{max-width:700px;margin:20px auto;color:#c4c4d8;line-height:1.9}
 .note{color:#aaaac2;font-size:12px;line-height:1.7;margin-top:25px}
 .contact{background:#121020}
-.whatsapp{background:#25D366;color:white}
-.whatsapp:hover{background:#128C7E}
+.whatsapp{background:#25D366}
 footer{text-align:center;padding:30px;color:#8888a0;font-size:13px;line-height:2}
 @media(max-width:600px){
 header{justify-content:center}
 nav{justify-content:center;gap:12px}
 nav a{font-size:12px}
-.hero{padding:85px 18px}
-section{padding:60px 6%}
-section h2{font-size:28px}
+section{padding:55px 6%}
 }
 </style>
 </head>
@@ -62,190 +60,122 @@ section h2{font-size:28px}
 <div class="logo">ONEVERSE</div>
 <nav>
 <a href="#home">Home</a>
+<a href="#dashboard">Dashboard</a>
 <a href="#platform">Platform</a>
-<a href="#about">About</a>
 <a href="#plans">Membership</a>
-<a href="#credits">Credits</a>
-<a href="#contact">Contact</a>
+<a href="#credits">Wallet</a>
+<a href="#contact">Support</a>
 </nav>
 </header>
 
 <div class="hero" id="home">
 <h1>Welcome to <span>ONEVERSE</span></h1>
-<p>
-One Platform. Endless Possibilities.
-Explore artificial intelligence, technology,
-creative design, education and digital business
-solutions in one place.
-</p>
-<a class="btn" href="#platform">Explore Platform</a>
+<p>One Platform. Endless Possibilities. Explore AI, technology, creativity, education and digital business solutions.</p>
+<a class="btn" href="#dashboard">Enter Dashboard</a>
 </div>
+
+<section class="dashboard" id="dashboard">
+<h2>My Dashboard</h2>
+<p class="subtitle">Welcome to your digital universe.</p>
+<div class="grid">
+<div class="dash-card">
+<h3>👤 My Profile</h3>
+<p>Manage your personal account.</p>
+<a class="btn" href="#contact">My Account</a>
+</div>
+<div class="dash-card">
+<h3>💎 My Wallet</h3>
+<div class="dash-number">0 Credits</div>
+<p>Your current demo balance.</p>
+<a class="btn" href="#credits">Buy Credits</a>
+</div>
+<div class="dash-card">
+<h3>🤖 AI Studio</h3>
+<p>Explore AI tools and assistants.</p>
+<span class="tag">Coming Soon</span>
+</div>
+<div class="dash-card">
+<h3>🎨 Creative Studio</h3>
+<p>Explore design and branding tools.</p>
+<span class="tag">Coming Soon</span>
+</div>
+<div class="dash-card">
+<h3>🎓 Learning Academy</h3>
+<p>Learn AI, coding and digital skills.</p>
+<span class="tag">Coming Soon</span>
+</div>
+<div class="dash-card">
+<h3>⚙️ Account Settings</h3>
+<p>Account assistance and support.</p>
+<a class="btn" href="#contact">Get Support</a>
+</div>
+</div>
+</section>
 
 <section id="platform">
 <h2>Explore ONEVERSE</h2>
 <p class="subtitle">Everything digital. All in one ecosystem.</p>
-
 <div class="grid">
-
-<div class="card">
-<div class="symbol">🤖</div>
-<h3>AI Studio</h3>
-<p>Discover AI chat, writing assistants, smart tools and intelligent solutions.</p>
-<span class="tag">Coming Soon</span>
-</div>
-
-<div class="card">
-<div class="symbol">💻</div>
-<h3>Web & App Studio</h3>
-<p>Website development, mobile applications and business software solutions.</p>
-<span class="tag">Coming Soon</span>
-</div>
-
-<div class="card">
-<div class="symbol">🎨</div>
-<h3>Creative Studio</h3>
-<p>Logo design, branding, graphics and creative digital experiences.</p>
-<span class="tag">Coming Soon</span>
-</div>
-
-<div class="card">
-<div class="symbol">🎓</div>
-<h3>Learning Academy</h3>
-<p>Learn programming, artificial intelligence, freelancing and digital skills.</p>
-<span class="tag">Coming Soon</span>
-</div>
-
-<div class="card">
-<div class="symbol">📈</div>
-<h3>Marketing Studio</h3>
-<p>Explore SEO, social media, online advertising and brand promotion.</p>
-<span class="tag">Coming Soon</span>
-</div>
-
-<div class="card">
-<div class="symbol">🏢</div>
-<h3>Business Hub</h3>
-<p>Discover business automation, productivity and digital consulting services.</p>
-<span class="tag">Coming Soon</span>
-</div>
-
+<div class="card"><div class="symbol">🤖</div><h3>AI Studio</h3><p>AI chat, writing and intelligent solutions.</p><span class="tag">Coming Soon</span></div>
+<div class="card"><div class="symbol">💻</div><h3>Web & App Studio</h3><p>Website and mobile app development.</p><span class="tag">Coming Soon</span></div>
+<div class="card"><div class="symbol">🎨</div><h3>Creative Studio</h3><p>Logo design, graphics and branding.</p><span class="tag">Coming Soon</span></div>
+<div class="card"><div class="symbol">🎓</div><h3>Learning Academy</h3><p>Programming, AI and digital skills.</p><span class="tag">Coming Soon</span></div>
+<div class="card"><div class="symbol">📈</div><h3>Marketing Studio</h3><p>SEO and social media solutions.</p><span class="tag">Coming Soon</span></div>
+<div class="card"><div class="symbol">🏢</div><h3>Business Hub</h3><p>Business automation and productivity.</p><span class="tag">Coming Soon</span></div>
 </div>
 </section>
 
 <section class="about" id="about">
 <h2>About ONEVERSE</h2>
-<p>
-ONEVERSE is an all-in-one digital ecosystem designed
-to bring technology, creativity, artificial intelligence
-and business solutions together.
-Our mission is to make digital opportunities
-accessible to everyone.
-</p>
+<p>ONEVERSE is an all-in-one digital ecosystem bringing technology, creativity, artificial intelligence and business solutions together. Our mission is to make digital opportunities accessible to everyone.</p>
 </section>
 
-<section class="plans" id="plans">
-<h2>Choose Your Membership</h2>
+<section id="plans">
+<h2>Membership Plans</h2>
 <p class="subtitle">Start free. Upgrade when you need more.</p>
-
 <div class="grid">
-
 <div class="card">
-<h3>FREE PLAN</h3>
-<div class="price">Rs. 0</div>
+<h3>FREE PLAN</h3><div class="price">Rs. 0</div>
 <ul class="plan-list">
-<li>✓ Free account</li>
-<li>✓ Basic platform access</li>
-<li>✓ Basic learning resources</li>
-<li>✓ Community access</li>
-<li>✓ Credits available for purchase</li>
+<li>✓ Free account access</li><li>✓ Basic platform access</li><li>✓ Learning resources</li><li>✓ Community access</li>
 </ul>
-<a class="btn plan-button" href="https://wa.me/923705895724?text=Hello%20ONEVERSE%2C%20I%20want%20to%20know%20about%20Free%20Membership.">Get Started</a>
+<a class="btn plan-button" href="https://wa.me/923705895724?text=Hello%20ONEVERSE%2C%20I%20want%20Free%20Membership">Get Started</a>
 </div>
-
 <div class="card featured">
 <span class="popular">POPULAR</span>
-<h3>PREMIUM MONTHLY</h3>
-<div class="price">Rs. 499<small style="font-size:14px;color:#aaa"> / month</small></div>
+<h3>PREMIUM MONTHLY</h3><div class="price">Rs. 499</div>
 <ul class="plan-list">
-<li>✓ Advanced platform access</li>
-<li>✓ Premium learning resources</li>
-<li>✓ Advanced features</li>
-<li>✓ Priority support</li>
-<li>✓ Credits available for purchase</li>
+<li>✓ Advanced platform access</li><li>✓ Premium learning</li><li>✓ Advanced features</li><li>✓ Priority support</li>
 </ul>
-<a class="btn plan-button" href="https://wa.me/923705895724?text=Hello%20ONEVERSE%2C%20I%20am%20interested%20in%20Premium%20Monthly%20Membership.">Choose Monthly</a>
+<a class="btn plan-button" href="https://wa.me/923705895724?text=I%20want%20Premium%20Monthly">Choose Monthly</a>
 </div>
-
 <div class="card">
-<h3>PREMIUM YEARLY</h3>
-<div class="price">Rs. 4,999<small style="font-size:14px;color:#aaa"> / year</small></div>
+<h3>PREMIUM YEARLY</h3><div class="price">Rs. 4,999</div>
 <ul class="plan-list">
-<li>✓ All Premium benefits</li>
-<li>✓ 12 months access</li>
-<li>✓ Better annual value</li>
-<li>✓ Priority support</li>
-<li>✓ Credits available for purchase</li>
+<li>✓ All premium benefits</li><li>✓ 12 months access</li><li>✓ Annual value</li><li>✓ Priority support</li>
 </ul>
-<a class="btn plan-button" href="https://wa.me/923705895724?text=Hello%20ONEVERSE%2C%20I%20am%20interested%20in%20Premium%20Yearly%20Membership.">Choose Yearly</a>
+<a class="btn plan-button" href="https://wa.me/923705895724?text=I%20want%20Premium%20Yearly">Choose Yearly</a>
 </div>
-
 </div>
-<p class="note">Membership purchases will be available after the payment system is launched. Contact us for information.</p>
+<p class="note">Membership activation is currently handled manually. Automatic payment integration is coming later.</p>
 </section>
 
 <section class="credits" id="credits">
-<h2>ONEVERSE Credits</h2>
-<p class="subtitle">Purchase credits and use them for supported digital services.</p>
-
+<h2>ONEVERSE Wallet</h2>
+<p class="subtitle">Choose a credits package.</p>
 <div class="grid">
-
-<div class="card">
-<h3>Starter Pack</h3>
-<div class="credit-price">100 Credits</div>
-<div class="price">Rs. 99</div>
-<a class="btn plan-button" href="https://wa.me/923705895724?text=I%20want%20to%20buy%20100%20ONEVERSE%20Credits.">Buy Credits</a>
+<div class="card"><h3>Starter Pack</h3><div class="credit-price">100 Credits</div><div class="price">Rs. 99</div><a class="btn plan-button" href="https://wa.me/923705895724?text=I%20want%20100%20Credits">Buy Credits</a></div>
+<div class="card"><h3>Value Pack</h3><div class="credit-price">500 Credits</div><div class="price">Rs. 399</div><a class="btn plan-button" href="https://wa.me/923705895724?text=I%20want%20500%20Credits">Buy Credits</a></div>
+<div class="card featured"><span class="popular">POPULAR</span><h3>Pro Pack</h3><div class="credit-price">1,000 Credits</div><div class="price">Rs. 699</div><a class="btn plan-button" href="https://wa.me/923705895724?text=I%20want%201000%20Credits">Buy Credits</a></div>
+<div class="card"><h3>Mega Pack</h3><div class="credit-price">5,000 Credits</div><div class="price">Rs. 2,999</div><a class="btn plan-button" href="https://wa.me/923705895724?text=I%20want%205000%20Credits">Buy Credits</a></div>
 </div>
-
-<div class="card">
-<h3>Value Pack</h3>
-<div class="credit-price">500 Credits</div>
-<div class="price">Rs. 399</div>
-<a class="btn plan-button" href="https://wa.me/923705895724?text=I%20want%20to%20buy%20500%20ONEVERSE%20Credits.">Buy Credits</a>
-</div>
-
-<div class="card featured">
-<span class="popular">POPULAR</span>
-<h3>Pro Pack</h3>
-<div class="credit-price">1,000 Credits</div>
-<div class="price">Rs. 699</div>
-<a class="btn plan-button" href="https://wa.me/923705895724?text=I%20want%20to%20buy%201000%20ONEVERSE%20Credits.">Buy Credits</a>
-</div>
-
-<div class="card">
-<h3>Mega Pack</h3>
-<div class="credit-price">5,000 Credits</div>
-<div class="price">Rs. 2,999</div>
-<a class="btn plan-button" href="https://wa.me/923705895724?text=I%20want%20to%20buy%205000%20ONEVERSE%20Credits.">Buy Credits</a>
-</div>
-
-</div>
-
-<p class="note">
-Credits are purchased separately by Free and Premium members.
-Unused credits expire monthly and do not carry forward.
-Credit purchases and automatic expiry will be activated with the wallet and payment system.
-</p>
+<p class="note">Wallet balances and credit transactions are demo displays until secure backend integration is completed.</p>
 </section>
 
 <section class="contact" id="contact">
 <h2>Let's Connect</h2>
 <p class="subtitle">Have an idea or project? Talk to ONEVERSE.</p>
-<a class="btn whatsapp"
-href="https://wa.me/923705895724?text=Hello%20ONEVERSE"
-target="_blank"
-rel="noopener noreferrer">
-Chat on WhatsApp
-</a>
+<a class="btn whatsapp" href="https://wa.me/923705895724?text=Hello%20ONEVERSE" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
 </section>
 
 <footer>
