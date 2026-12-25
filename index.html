@@ -139,7 +139,6 @@ section{padding:48px 5%}
 </section>
 </main>
 
-<!-- AI STUDIO -->
 <div id="aiPanel" class="panel">
 <h2>🤖 ONEVERSE AI STUDIO</h2>
 <p class="subtitle">Your digital assistant workspace.</p>
@@ -151,10 +150,9 @@ section{padding:48px 5%}
 <div class="card"><h3>💻 Code Helper</h3><p>Learn basic coding concepts.</p><button class="btn" onclick="openTool('code')">Open Code Helper</button></div>
 <div class="card"><h3>💡 Idea Generator</h3><p>Generate creative ideas.</p><button class="btn" onclick="openTool('ideas')">Generate Ideas</button></div>
 </div>
-<p class="note">Demo tools only. A secure AI backend is required for real AI responses.</p>
+<p class="note">Powered by ONEVERSE AI.</p>
 </div>
 
-<!-- TOOL PAGE -->
 <div id="toolPanel" class="panel">
 <h2 id="toolTitle">AI Tool</h2>
 <div class="toolbox">
@@ -166,15 +164,14 @@ section{padding:48px 5%}
 <option>English</option><option>Urdu</option><option>Arabic</option><option>French</option><option>Spanish</option><option>Hindi</option>
 </select>
 </div>
-<button class="btn" onclick="runDemo()">Generate</button>
+<button class="btn" id="generateButton" onclick="runDemo()">Generate</button>
 <h3 style="margin-top:25px;color:#b9a0ff">Result</h3>
 <div id="toolOutput" class="output">Your result will appear here.</div>
-<p class="note">This is a local demo, not a live AI connection.</p>
+<p class="note">ONEVERSE AI response.</p>
 </div>
 <button class="btn back" onclick="openPanel('aiPanel')">← Back to AI Studio</button>
 </div>
 
-<!-- CREATIVE STUDIO -->
 <div id="creativePanel" class="panel">
 <h2>🎨 Creative Studio</h2>
 <p class="subtitle">Your creative workspace.</p>
@@ -187,7 +184,6 @@ section{padding:48px 5%}
 <button class="btn back" onclick="goBack()">← Back to Dashboard</button>
 </div>
 
-<!-- LEARNING ACADEMY -->
 <div id="learnPanel" class="panel">
 <h2>🎓 Learning Academy</h2>
 <p class="subtitle">Learn valuable digital skills.</p>
@@ -237,22 +233,49 @@ document.getElementById('languageArea').style.display=type==='translator'?'block
 document.getElementById('toolInput').placeholder=type==='chat'?'Ask a question...':type==='writer'?'Enter a topic for content...':'Enter your text or idea...';
 }
 
-function runDemo(){
+async function runDemo(){
 const input=document.getElementById('toolInput').value.trim();
 const output=document.getElementById('toolOutput');
+const button=document.getElementById('generateButton');
+
 if(!input){
 output.textContent='Please enter some text first.';
 return;
 }
-const safe=input.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const responses={
-chat:'Demo assistant received your question:\n\n'+safe+'\n\nA live AI connection will be added through a secure backend.',
-writer:'CONTENT DRAFT\n\nTopic: '+safe+'\n\nIntroduction: Discover new possibilities with '+safe+'.\n\nMain points:\n• Understand the basics.\n• Explore useful opportunities.\n• Take the next step and keep learning.\n\nA live AI writer will be connected later.',
-translator:'Translation request:\n\nText: '+safe+'\n\nTarget language: '+document.getElementById('targetLanguage').value+'\n\nA translation service must be connected to provide an accurate translation.',
-code:'CODE HELP REQUEST\n\nYour question: '+safe+'\n\nStart by identifying the programming language, breaking the problem into smaller steps, and testing each change. A live AI coding assistant will be connected later.',
-ideas:'IDEA GENERATOR\n\nYour topic: '+safe+'\n\n1. Create a beginner-friendly project.\n2. Build a useful digital service.\n3. Share educational content.\n4. Develop a community around your idea.\n5. Test your concept with real users.\n\nA live AI idea generator will be connected later.'
+
+const prompts={
+chat:input,
+writer:'Write high-quality, useful content about: '+input,
+translator:'Translate the following text into '+document.getElementById('targetLanguage').value+': '+input,
+code:'Help me solve this coding question. Explain step by step: '+input,
+ideas:'Generate creative and practical ideas about: '+input
 };
-output.textContent=responses[currentTool];
+
+output.textContent='ONEVERSE AI is thinking...';
+button.disabled=true;
+button.textContent='Generating...';
+
+try{
+const response=await fetch('/api/chat',{
+method:'POST',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({message:prompts[currentTool]})
+});
+
+const data=await response.json();
+
+if(!response.ok){
+throw new Error(data.error||'AI connection failed');
+}
+
+output.textContent=data.reply||data.response||'No response received from AI.';
+
+}catch(error){
+output.textContent='Connection error: '+error.message;
+}finally{
+button.disabled=false;
+button.textContent='Generate';
+}
 }
 
 function goBack(){
