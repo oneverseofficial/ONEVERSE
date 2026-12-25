@@ -4,111 +4,90 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ONEVERSE - Your all-in-one digital universe.">
 <title>ONEVERSE | Digital Universe</title>
-<meta name="description" content="ONEVERSE - Your all-in-one digital platform.">
-
 <style>
-*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
-body{font-family:Arial,sans-serif;background:#080812;color:white}
-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;padding:20px 6%;background:#101020;position:sticky;top:0;z-index:10}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#080812;color:#fff}
+header{background:#101020;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;position:sticky;top:0;z-index:10;border-bottom:1px solid #292943}
 .logo{font-size:27px;font-weight:bold;color:#a78bfa}
-nav{display:flex;gap:14px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;font-size:13px}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+nav a{color:#ddd;text-decoration:none;font-size:13px}
 nav a:hover{color:#a78bfa}
-.hero{text-align:center;padding:100px 20px;background:radial-gradient(ellipse at top,#39246d,#080812 70%)}
-.hero h1{font-size:clamp(36px,7vw,58px);margin-bottom:20px}
+.hero{text-align:center;padding:85px 20px;background:radial-gradient(ellipse at top,#39246d,#080812 75%)}
+.hero h1{font-size:clamp(36px,7vw,58px);margin-bottom:18px}
 .hero h1 span{color:#a78bfa}
-.hero p,.subtitle{color:#c4c4d8;line-height:1.8}
-.hero p{max-width:650px;margin:0 auto 30px}
-.btn{display:inline-block;padding:13px 25px;border-radius:30px;background:#8b5cf6;color:white;text-decoration:none;font-weight:bold;border:0;cursor:pointer}
+.hero p{max-width:650px;margin:auto;color:#ccc;line-height:1.8}
+section{padding:65px 7%;text-align:center}
+h2{font-size:30px;margin-bottom:15px}
+.subtitle{color:#bbb;line-height:1.8;margin-bottom:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:#141426;border:1px solid #292943;border-radius:17px;padding:24px;text-align:left;transition:.25s}
+.card:hover{border-color:#8b5cf6;transform:translateY(-4px)}
+.card h3{color:#b9a0ff;margin-bottom:12px}
+.card p{color:#bbb;font-size:14px;line-height:1.7}
+.symbol{font-size:34px;margin-bottom:12px}
+.btn{display:inline-block;background:#8b5cf6;color:white;border:0;border-radius:25px;padding:12px 21px;font-weight:bold;cursor:pointer;margin-top:15px;text-decoration:none}
 .btn:hover{background:#7041d5}
-section{padding:70px 7%;text-align:center}
-section h2{font-size:32px;margin-bottom:15px}
-.subtitle{margin-bottom:35px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.card,.dash-card{background:#141426;border:1px solid #292943;padding:27px 22px;border-radius:18px;text-align:left;transition:.3s}
-.card:hover,.dash-card:hover{transform:translateY(-5px);border-color:#8b5cf6}
-.symbol{font-size:35px;margin-bottom:15px}
-.card h3,.dash-card h3{color:#b9a0ff;margin-bottom:13px}
-.card p,.dash-card p{color:#bdbdd0;line-height:1.7;font-size:14px}
-.tag{display:inline-block;color:#c4b5fd;background:#30205e;padding:6px 12px;border-radius:20px;font-size:11px;margin-top:18px}
-.dashboard,.credits,.about{background:#101020}
-.dash-number{font-size:28px;color:#a78bfa;font-weight:bold;margin:12px 0}
-.price{font-size:32px;font-weight:bold;margin:20px 0;color:#a78bfa}
-.plan-list{color:#c4c4d8;line-height:2.1;list-style:none;margin-bottom:20px;font-size:14px}
-.featured{border-color:#8b5cf6;box-shadow:0 0 22px #8b5cf633}
-.popular{background:#8b5cf6;padding:6px 13px;border-radius:20px;font-size:11px}
-.plan-button{margin-top:12px;width:100%;text-align:center}
-.credit-price{font-size:26px;color:#a78bfa;font-weight:bold;margin:15px 0}
-.about p{max-width:700px;margin:20px auto;color:#c4c4d8;line-height:1.9}
-.note{color:#aaaac2;font-size:12px;line-height:1.7;margin-top:25px}
+.dashboard,.wallet,.about{background:#101020}
+.tag{display:inline-block;background:#30205e;color:#c4b5fd;padding:6px 12px;border-radius:20px;font-size:11px;margin-top:15px}
+.number,.price{font-size:27px;color:#a78bfa;font-weight:bold;margin:15px 0}
+.plan-list{list-style:none;color:#ccc;line-height:2;margin-bottom:12px;font-size:14px}
+.featured{border-color:#8b5cf6}
+.popular{color:#c4b5fd;font-size:12px}
+.about p{max-width:700px;margin:20px auto;color:#ccc;line-height:1.9}
 .contact{background:#121020}
-.whatsapp{background:#25D366}
-footer{text-align:center;padding:30px;color:#8888a0;font-size:13px;line-height:2}
+.whatsapp{background:#25b968}
+footer{text-align:center;padding:30px;color:#888;font-size:13px;line-height:2}
+.panel{display:none;min-height:75vh;padding:55px 6%;text-align:center}
+.panel.active{display:block}
+.panel h2{color:#b9a0ff}
+.toolbox{max-width:700px;margin:25px auto;padding:24px;background:#141426;border:1px solid #393052;border-radius:17px;text-align:left}
+textarea,select,input{width:100%;padding:14px;background:#080812;color:white;border:1px solid #514276;border-radius:10px;margin:12px 0;font-size:15px}
+textarea{min-height:130px;resize:vertical}
+.output{background:#080812;border:1px solid #393052;border-radius:10px;padding:15px;margin-top:15px;min-height:70px;color:#ddd;white-space:pre-wrap;line-height:1.7;overflow-wrap:anywhere}
+.note{font-size:12px;color:#999;line-height:1.7;margin-top:20px}
+.back{background:#33334c}
+.small{font-size:12px;color:#aaa}
 @media(max-width:600px){
 header{justify-content:center}
-nav{justify-content:center;gap:12px}
-nav a{font-size:12px}
-section{padding:55px 6%}
+nav{justify-content:center}
+section{padding:48px 5%}
 }
 </style>
 </head>
-
 <body>
 
 <header>
 <div class="logo">ONEVERSE</div>
 <nav>
-<a href="#home">Home</a>
-<a href="#dashboard">Dashboard</a>
-<a href="#platform">Platform</a>
-<a href="#plans">Membership</a>
-<a href="#credits">Wallet</a>
-<a href="#contact">Support</a>
+<a href="#home" onclick="showMain()">Home</a>
+<a href="#dashboard" onclick="showMain()">Dashboard</a>
+<a href="#platform" onclick="showMain()">Platform</a>
+<a href="#plans" onclick="showMain()">Membership</a>
+<a href="#wallet" onclick="showMain()">Wallet</a>
+<a href="#contact" onclick="showMain()">Support</a>
 </nav>
 </header>
 
+<main id="mainPage">
 <div class="hero" id="home">
 <h1>Welcome to <span>ONEVERSE</span></h1>
 <p>One Platform. Endless Possibilities. Explore AI, technology, creativity, education and digital business solutions.</p>
-<a class="btn" href="#dashboard">Enter Dashboard</a>
+<a href="#dashboard" class="btn">Enter Dashboard</a>
 </div>
 
 <section class="dashboard" id="dashboard">
 <h2>My Dashboard</h2>
 <p class="subtitle">Welcome to your digital universe.</p>
 <div class="grid">
-<div class="dash-card">
-<h3>👤 My Profile</h3>
-<p>Manage your personal account.</p>
-<a class="btn" href="#contact">My Account</a>
-</div>
-<div class="dash-card">
-<h3>💎 My Wallet</h3>
-<div class="dash-number">0 Credits</div>
-<p>Your current demo balance.</p>
-<a class="btn" href="#credits">Buy Credits</a>
-</div>
-<div class="dash-card">
-<h3>🤖 AI Studio</h3>
-<p>Explore AI tools and assistants.</p>
-<span class="tag">Coming Soon</span>
-</div>
-<div class="dash-card">
-<h3>🎨 Creative Studio</h3>
-<p>Explore design and branding tools.</p>
-<span class="tag">Coming Soon</span>
-</div>
-<div class="dash-card">
-<h3>🎓 Learning Academy</h3>
-<p>Learn AI, coding and digital skills.</p>
-<span class="tag">Coming Soon</span>
-</div>
-<div class="dash-card">
-<h3>⚙️ Account Settings</h3>
-<p>Account assistance and support.</p>
-<a class="btn" href="#contact">Get Support</a>
-</div>
+<div class="card"><div class="symbol">👤</div><h3>My Profile</h3><p>Manage your personal account.</p><button class="btn" onclick="alert('Account login will be added with secure backend.')">My Account</button></div>
+<div class="card"><div class="symbol">💎</div><h3>My Wallet</h3><div class="number">0 Credits</div><p>Demo balance.</p><a href="#wallet" class="btn">Buy Credits</a></div>
+<div class="card"><div class="symbol">🤖</div><h3>AI Studio</h3><p>Explore five AI assistant tools.</p><button class="btn" onclick="openPanel('aiPanel')">Open AI Studio</button></div>
+<div class="card"><div class="symbol">🎨</div><h3>Creative Studio</h3><p>Design and branding workspace.</p><button class="btn" onclick="openPanel('creativePanel')">Open Studio</button></div>
+<div class="card"><div class="symbol">🎓</div><h3>Learning Academy</h3><p>Learn digital skills and technology.</p><button class="btn" onclick="openPanel('learnPanel')">Explore Courses</button></div>
+<div class="card"><div class="symbol">⚙️</div><h3>Account Settings</h3><p>Account assistance and support.</p><a href="#contact" class="btn">Get Support</a></div>
 </div>
 </section>
 
@@ -116,16 +95,16 @@ section{padding:55px 6%}
 <h2>Explore ONEVERSE</h2>
 <p class="subtitle">Everything digital. All in one ecosystem.</p>
 <div class="grid">
-<div class="card"><div class="symbol">🤖</div><h3>AI Studio</h3><p>AI chat, writing and intelligent solutions.</p><span class="tag">Coming Soon</span></div>
+<div class="card"><div class="symbol">🤖</div><h3>AI Studio</h3><p>Chat, writing, translation and coding tools.</p><button class="btn" onclick="openPanel('aiPanel')">Explore</button></div>
 <div class="card"><div class="symbol">💻</div><h3>Web & App Studio</h3><p>Website and mobile app development.</p><span class="tag">Coming Soon</span></div>
-<div class="card"><div class="symbol">🎨</div><h3>Creative Studio</h3><p>Logo design, graphics and branding.</p><span class="tag">Coming Soon</span></div>
-<div class="card"><div class="symbol">🎓</div><h3>Learning Academy</h3><p>Programming, AI and digital skills.</p><span class="tag">Coming Soon</span></div>
+<div class="card"><div class="symbol">🎨</div><h3>Creative Studio</h3><p>Branding, design and creative ideas.</p><button class="btn" onclick="openPanel('creativePanel')">Explore</button></div>
+<div class="card"><div class="symbol">🎓</div><h3>Learning Academy</h3><p>Programming, AI and digital skills.</p><button class="btn" onclick="openPanel('learnPanel')">Explore</button></div>
 <div class="card"><div class="symbol">📈</div><h3>Marketing Studio</h3><p>SEO and social media solutions.</p><span class="tag">Coming Soon</span></div>
 <div class="card"><div class="symbol">🏢</div><h3>Business Hub</h3><p>Business automation and productivity.</p><span class="tag">Coming Soon</span></div>
 </div>
 </section>
 
-<section class="about" id="about">
+<section class="about">
 <h2>About ONEVERSE</h2>
 <p>ONEVERSE is an all-in-one digital ecosystem bringing technology, creativity, artificial intelligence and business solutions together. Our mission is to make digital opportunities accessible to everyone.</p>
 </section>
@@ -134,54 +113,158 @@ section{padding:55px 6%}
 <h2>Membership Plans</h2>
 <p class="subtitle">Start free. Upgrade when you need more.</p>
 <div class="grid">
-<div class="card">
-<h3>FREE PLAN</h3><div class="price">Rs. 0</div>
-<ul class="plan-list">
-<li>✓ Free account access</li><li>✓ Basic platform access</li><li>✓ Learning resources</li><li>✓ Community access</li>
-</ul>
-<a class="btn plan-button" href="https://wa.me/923705895724?text=Hello%20ONEVERSE%2C%20I%20want%20Free%20Membership">Get Started</a>
+<div class="card"><h3>FREE PLAN</h3><div class="price">Rs. 0</div><ul class="plan-list"><li>✓ Free account access</li><li>✓ Basic platform access</li><li>✓ Learning resources</li><li>✓ Community access</li></ul><a class="btn" href="https://wa.me/923705895724?text=I%20want%20Free%20Membership">Get Started</a></div>
+<div class="card featured"><span class="popular">POPULAR</span><h3>PREMIUM MONTHLY</h3><div class="price">Rs. 499</div><ul class="plan-list"><li>✓ Advanced platform access</li><li>✓ Premium learning</li><li>✓ Advanced features</li><li>✓ Priority support</li></ul><a class="btn" href="https://wa.me/923705895724?text=I%20want%20Premium%20Monthly">Choose Monthly</a></div>
+<div class="card"><h3>PREMIUM YEARLY</h3><div class="price">Rs. 4,999</div><ul class="plan-list"><li>✓ All premium benefits</li><li>✓ 12 months access</li><li>✓ Annual value</li><li>✓ Priority support</li></ul><a class="btn" href="https://wa.me/923705895724?text=I%20want%20Premium%20Yearly">Choose Yearly</a></div>
 </div>
-<div class="card featured">
-<span class="popular">POPULAR</span>
-<h3>PREMIUM MONTHLY</h3><div class="price">Rs. 499</div>
-<ul class="plan-list">
-<li>✓ Advanced platform access</li><li>✓ Premium learning</li><li>✓ Advanced features</li><li>✓ Priority support</li>
-</ul>
-<a class="btn plan-button" href="https://wa.me/923705895724?text=I%20want%20Premium%20Monthly">Choose Monthly</a>
-</div>
-<div class="card">
-<h3>PREMIUM YEARLY</h3><div class="price">Rs. 4,999</div>
-<ul class="plan-list">
-<li>✓ All premium benefits</li><li>✓ 12 months access</li><li>✓ Annual value</li><li>✓ Priority support</li>
-</ul>
-<a class="btn plan-button" href="https://wa.me/923705895724?text=I%20want%20Premium%20Yearly">Choose Yearly</a>
-</div>
-</div>
-<p class="note">Membership activation is currently handled manually. Automatic payment integration is coming later.</p>
+<p class="note">Membership activation is manual. Automatic payment integration is not yet active.</p>
 </section>
 
-<section class="credits" id="credits">
+<section class="wallet" id="wallet">
 <h2>ONEVERSE Wallet</h2>
 <p class="subtitle">Choose a credits package.</p>
 <div class="grid">
-<div class="card"><h3>Starter Pack</h3><div class="credit-price">100 Credits</div><div class="price">Rs. 99</div><a class="btn plan-button" href="https://wa.me/923705895724?text=I%20want%20100%20Credits">Buy Credits</a></div>
-<div class="card"><h3>Value Pack</h3><div class="credit-price">500 Credits</div><div class="price">Rs. 399</div><a class="btn plan-button" href="https://wa.me/923705895724?text=I%20want%20500%20Credits">Buy Credits</a></div>
-<div class="card featured"><span class="popular">POPULAR</span><h3>Pro Pack</h3><div class="credit-price">1,000 Credits</div><div class="price">Rs. 699</div><a class="btn plan-button" href="https://wa.me/923705895724?text=I%20want%201000%20Credits">Buy Credits</a></div>
-<div class="card"><h3>Mega Pack</h3><div class="credit-price">5,000 Credits</div><div class="price">Rs. 2,999</div><a class="btn plan-button" href="https://wa.me/923705895724?text=I%20want%205000%20Credits">Buy Credits</a></div>
+<div class="card"><h3>Starter Pack</h3><div class="number">100 Credits</div><div class="price">Rs. 99</div><a class="btn" href="https://wa.me/923705895724?text=I%20want%20100%20Credits">Buy Credits</a></div>
+<div class="card"><h3>Value Pack</h3><div class="number">500 Credits</div><div class="price">Rs. 399</div><a class="btn" href="https://wa.me/923705895724?text=I%20want%20500%20Credits">Buy Credits</a></div>
+<div class="card featured"><h3>Pro Pack</h3><div class="number">1,000 Credits</div><div class="price">Rs. 699</div><a class="btn" href="https://wa.me/923705895724?text=I%20want%201000%20Credits">Buy Credits</a></div>
+<div class="card"><h3>Mega Pack</h3><div class="number">5,000 Credits</div><div class="price">Rs. 2,999</div><a class="btn" href="https://wa.me/923705895724?text=I%20want%205000%20Credits">Buy Credits</a></div>
 </div>
-<p class="note">Wallet balances and credit transactions are demo displays until secure backend integration is completed.</p>
+<p class="note">Wallet balances are demo displays until secure backend integration.</p>
 </section>
 
 <section class="contact" id="contact">
 <h2>Let's Connect</h2>
 <p class="subtitle">Have an idea or project? Talk to ONEVERSE.</p>
-<a class="btn whatsapp" href="https://wa.me/923705895724?text=Hello%20ONEVERSE" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+<a class="btn whatsapp" href="https://wa.me/923705895724?text=Hello%20ONEVERSE" target="_blank" rel="noopener">Chat on WhatsApp</a>
 </section>
+</main>
+
+<!-- AI STUDIO -->
+<div id="aiPanel" class="panel">
+<h2>🤖 ONEVERSE AI STUDIO</h2>
+<p class="subtitle">Your digital assistant workspace.</p>
+<button class="btn back" onclick="goBack()">← Back to Dashboard</button>
+<div class="grid" style="max-width:950px;margin:30px auto">
+<div class="card"><h3>💬 AI Chat</h3><p>Ask questions and explore ideas.</p><button class="btn" onclick="openTool('chat')">Open Chat</button></div>
+<div class="card"><h3>✍️ Content Writer</h3><p>Write captions and content.</p><button class="btn" onclick="openTool('writer')">Open Writer</button></div>
+<div class="card"><h3>🌐 Translator</h3><p>Translate text between languages.</p><button class="btn" onclick="openTool('translator')">Open Translator</button></div>
+<div class="card"><h3>💻 Code Helper</h3><p>Learn basic coding concepts.</p><button class="btn" onclick="openTool('code')">Open Code Helper</button></div>
+<div class="card"><h3>💡 Idea Generator</h3><p>Generate creative ideas.</p><button class="btn" onclick="openTool('ideas')">Generate Ideas</button></div>
+</div>
+<p class="note">Demo tools only. A secure AI backend is required for real AI responses.</p>
+</div>
+
+<!-- TOOL PAGE -->
+<div id="toolPanel" class="panel">
+<h2 id="toolTitle">AI Tool</h2>
+<div class="toolbox">
+<label for="toolInput">Enter your text or question:</label>
+<textarea id="toolInput" placeholder="Type here..."></textarea>
+<div id="languageArea" style="display:none">
+<label for="targetLanguage">Target language:</label>
+<select id="targetLanguage">
+<option>English</option><option>Urdu</option><option>Arabic</option><option>French</option><option>Spanish</option><option>Hindi</option>
+</select>
+</div>
+<button class="btn" onclick="runDemo()">Generate</button>
+<h3 style="margin-top:25px;color:#b9a0ff">Result</h3>
+<div id="toolOutput" class="output">Your result will appear here.</div>
+<p class="note">This is a local demo, not a live AI connection.</p>
+</div>
+<button class="btn back" onclick="openPanel('aiPanel')">← Back to AI Studio</button>
+</div>
+
+<!-- CREATIVE STUDIO -->
+<div id="creativePanel" class="panel">
+<h2>🎨 Creative Studio</h2>
+<p class="subtitle">Your creative workspace.</p>
+<div class="grid" style="max-width:850px;margin:25px auto">
+<div class="card"><h3>Logo Ideas</h3><p>Plan a memorable brand identity.</p></div>
+<div class="card"><h3>Social Media</h3><p>Plan posts and captions.</p></div>
+<div class="card"><h3>Branding</h3><p>Build a consistent brand style.</p></div>
+</div>
+<p class="note">Design generation tools will be connected in a future release.</p>
+<button class="btn back" onclick="goBack()">← Back to Dashboard</button>
+</div>
+
+<!-- LEARNING ACADEMY -->
+<div id="learnPanel" class="panel">
+<h2>🎓 Learning Academy</h2>
+<p class="subtitle">Learn valuable digital skills.</p>
+<div class="grid" style="max-width:850px;margin:25px auto">
+<div class="card"><h3>HTML & CSS</h3><p>Learn how websites are built.</p></div>
+<div class="card"><h3>JavaScript</h3><p>Learn interactive web development.</p></div>
+<div class="card"><h3>AI Basics</h3><p>Understand artificial intelligence.</p></div>
+<div class="card"><h3>Digital Business</h3><p>Explore online business fundamentals.</p></div>
+</div>
+<p class="note">Course lessons are coming soon.</p>
+<button class="btn back" onclick="goBack()">← Back to Dashboard</button>
+</div>
 
 <footer>
 <p>© 2026 ONEVERSE. All rights reserved.</p>
 <p>One Platform. Endless Possibilities.</p>
 </footer>
 
+<script>
+let currentTool='chat';
+
+function hideAll(){
+document.getElementById('mainPage').style.display='none';
+document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+}
+
+function openPanel(id){
+hideAll();
+document.getElementById(id).classList.add('active');
+window.scrollTo(0,0);
+}
+
+function openTool(type){
+currentTool=type;
+openPanel('toolPanel');
+const titles={
+chat:'💬 AI Chat Assistant',
+writer:'✍️ AI Content Writer',
+translator:'🌐 AI Translator',
+code:'💻 AI Code Helper',
+ideas:'💡 AI Idea Generator'
+};
+document.getElementById('toolTitle').textContent=titles[type];
+document.getElementById('toolInput').value='';
+document.getElementById('toolOutput').textContent='Your result will appear here.';
+document.getElementById('languageArea').style.display=type==='translator'?'block':'none';
+document.getElementById('toolInput').placeholder=type==='chat'?'Ask a question...':type==='writer'?'Enter a topic for content...':'Enter your text or idea...';
+}
+
+function runDemo(){
+const input=document.getElementById('toolInput').value.trim();
+const output=document.getElementById('toolOutput');
+if(!input){
+output.textContent='Please enter some text first.';
+return;
+}
+const safe=input.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const responses={
+chat:'Demo assistant received your question:\n\n'+safe+'\n\nA live AI connection will be added through a secure backend.',
+writer:'CONTENT DRAFT\n\nTopic: '+safe+'\n\nIntroduction: Discover new possibilities with '+safe+'.\n\nMain points:\n• Understand the basics.\n• Explore useful opportunities.\n• Take the next step and keep learning.\n\nA live AI writer will be connected later.',
+translator:'Translation request:\n\nText: '+safe+'\n\nTarget language: '+document.getElementById('targetLanguage').value+'\n\nA translation service must be connected to provide an accurate translation.',
+code:'CODE HELP REQUEST\n\nYour question: '+safe+'\n\nStart by identifying the programming language, breaking the problem into smaller steps, and testing each change. A live AI coding assistant will be connected later.',
+ideas:'IDEA GENERATOR\n\nYour topic: '+safe+'\n\n1. Create a beginner-friendly project.\n2. Build a useful digital service.\n3. Share educational content.\n4. Develop a community around your idea.\n5. Test your concept with real users.\n\nA live AI idea generator will be connected later.'
+};
+output.textContent=responses[currentTool];
+}
+
+function goBack(){
+document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+document.getElementById('mainPage').style.display='block';
+document.getElementById('dashboard').scrollIntoView();
+}
+
+function showMain(){
+document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+document.getElementById('mainPage').style.display='block';
+}
+</script>
 </body>
 </html>
