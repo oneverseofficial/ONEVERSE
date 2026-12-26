@@ -65,7 +65,7 @@ textarea{min-height:130px}
 <h2>My Dashboard</h2>
 <p class="subtitle">Welcome to your digital universe.</p>
 <div class="grid">
-<div class="card"><div class="symbol">👤</div><h3>My Profile</h3><p>Manage your personal account.</p><button class="btn" onclick="alert('Account login coming soon.')">My Account</button></div>
+<div class="card"><div class="symbol">👤</div><h3>My Profile</h3><p>Manage your personal account.</p><button class="btn" onclick="openAccount()">My Account</button></div>
 <div class="card"><div class="symbol">💎</div><h3>My Wallet</h3><div class="number">0 Credits</div><p>Demo balance.</p><a href="#wallet" class="btn">Buy Credits</a></div>
 <div class="card"><div class="symbol">🤖</div><h3>AI Studio</h3><p>Explore five AI assistant tools.</p><button class="btn" onclick="openPanel('aiPanel')">Open AI Studio</button></div>
 <div class="card"><div class="symbol">🎨</div><h3>Creative Studio</h3><p>Design and branding workspace.</p><button class="btn" onclick="openPanel('creativePanel')">Open Studio</button></div>
@@ -236,19 +236,18 @@ document.getElementById('mainPage').style.display='block';
 <div id="authBox" style="position:fixed;inset:0;background:#080812;color:white;display:flex;align-items:center;justify-content:center;z-index:9999;font-family:Arial">
 <div style="width:85%;max-width:350px;text-align:center">
 <h2>ONEVERSE</h2>
-<p style="color:#bbb;margin:10px 0 20px">Login karo ya naya account banao</p>
-<input id="email" type="email" placeholder="Email likho" style="width:100%;padding:14px;margin:6px 0;border-radius:10px;border:1px solid #333;background:#141426;color:white;box-sizing:border-box">
-<input id="password" type="password" placeholder="Password likho" style="width:100%;padding:14px;margin:6px 0;border-radius:10px;border:1px solid #333;background:#141426;color:white;box-sizing:border-box">
+<p style="color:#bbb;margin:10px 0 20px">Login to your account or create a new account</p>
+<input id="email" type="email" placeholder="Email address" style="width:100%;padding:14px;margin:6px 0;border-radius:10px;border:1px solid #333;background:#141426;color:white;box-sizing:border-box">
+<input id="password" type="password" placeholder="Password " style="width:100%;padding:14px;margin:6px 0;border-radius:10px;border:1px solid #333;background:#141426;color:white;box-sizing:border-box">
 <button onclick="login()" style="width:100%;padding:14px;margin-top:10px;border:0;border-radius:10px;background:#8b5cf6;color:white;font-weight:bold">Login</button>
-<button onclick="signup()" style="width:100%;padding:14px;margin-top:10px;border:1px solid #8b5cf6;border-radius:10px;background:transparent;color:white;font-weight:bold">Naya Account Banao</button>
+<button onclick="signup()" style="width:100%;padding:14px;margin-top:10px;border:1px solid #8b5cf6;border-radius:10px;background:transparent;color:white;font-weight:bold">Create Account</button>
 <p id="msg" style="color:#fbbf24;margin-top:15px"></p>
 </div></div>
 <script>
 const supabaseClient = supabase.createClient("https://fxxgeuhahpsqvopzphir.supabase.co","sb_publishable_oqjGJzV5B_MxF2xKycsAvA_gdsqgPoG");
 async function signup(){
  const {error}=await supabaseClient.auth.signUp({email:email.value,password:password.value});
- msg.innerText=error?error.message:"Account ban gaya, ab Login dabao";
-}
+ msg.innerText=error?error.message:"Account created, now tap Login"
 async function login(){
  const {error}=await supabaseClient.auth.signInWithPassword({email:email.value,password:password.value});
  if(error){msg.innerText=error.message}else{authBox.style.display="none"}
