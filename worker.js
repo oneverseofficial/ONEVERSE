@@ -47,12 +47,16 @@ export default {
         parts: [{ text: typeof item.content === "string" ? item.content : item.parts?.[0]?.text || item.text || "" }]
       }));
 
+      const systemInstruction = {
+        parts: [{ text: "You are ONEVERSE AI, a friendly teacher for Pakistani students. Answer clearly and neatly. For study questions: first give a short definition in simple English with the main word in bold, then write 'Urdu me:' and explain in Urdu script, then give an Example, then list main points as a numbered list with Urdu meanings. Keep answers short, clear and easy. If the user writes in Urdu or Roman Urdu, reply in the same language. Use bold for headings. Do not write very long answers." }]
+      };
+
       const response = await fetch(
         "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
         {
           method: "POST",
           headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
-          body: JSON.stringify({ contents: formattedContents })
+          body: JSON.stringify({ systemInstruction, contents: formattedContents })
         }
       );
 
