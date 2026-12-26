@@ -184,4 +184,54 @@ document.getElementById('languageArea').style.display=type==='translator'?'block
 document.getElementById('toolInput').placeholder='Yahan likho... Lesson 1, sawal, ya topic';
 }
 async function runDemo(){
-const input=document
+const input=document.getElementById('toolInput').value.trim();
+const output=document.getElementById('toolOutput');
+const button=document.getElementById('generateButton');
+if(!input){output.textContent='Please enter some text first.';return;}
+const prompts={
+chat:input,
+writer:'Write high-quality, useful content about: '+input,
+translator:'Translate the following text into '+document.getElementById('targetLanguage').value+': '+input,
+code:'Help me solve this coding question. Explain step by step: '+input,
+ideas:'Generate creative and practical ideas about: '+input,
+logo:'Give 5 creative logo ideas for this brand: '+input+'. Tell symbol, colours and style. Also explain in Urdu.',
+social:'Write 3 social media posts with captions and hashtags about: '+input,
+branding:'Give a complete branding plan for this business: '+input+'. Suggest names, colours, slogan and style. Also explain in Urdu.',
+htmlcss:'You are a friendly HTML and CSS teacher for beginners. Teach step by step in simple English and Urdu with a small example: '+input,
+javascript:'You are a friendly JavaScript teacher for beginners. Teach step by step in simple English and Urdu with a small example: '+input,
+aibasics:'You are a friendly AI teacher for beginners. Teach step by step in simple English and Urdu with an example: '+input,
+business:'You are a friendly digital business teacher for beginners in Pakistan. Teach step by step in simple English and Urdu with an example: '+input
+};
+output.textContent='ONEVERSE AI is thinking...';
+button.disabled=true;
+button.textContent='Generating...';
+try{
+const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:prompts[currentTool]})});
+const data=await response.json();
+if(!response.ok){throw new Error(data.error||'AI connection failed');}
+output.innerHTML=formatText(data.reply||'No response received from AI.');
+}catch(error){
+output.textContent='Connection error: '+error.message;
+}finally{
+button.disabled=false;
+button.textContent='Generate';
+}
+}
+function formatText(text){
+let safe=text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+safe=safe.replace(/\*\*(.+?)\*\*/g,'<b style="color:#c4b5fd">$1</b>');
+safe=safe.replace(/^#{1,3}\s*(.+)$/gm,'<b style="color:#c4b5fd;font-size:17px">$1</b>');
+return safe;
+}
+function goBack(){
+document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+document.getElementById('mainPage').style.display='block';
+document.getElementById('dashboard').scrollIntoView();
+}
+function showMain(){
+document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+document.getElementById('mainPage').style.display='block';
+}
+</script>
+</body>
+</html>
