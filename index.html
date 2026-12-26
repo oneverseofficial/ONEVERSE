@@ -1,259 +1,51 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ONEVERSE | Digital Universe</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#080812;color:#fff}
-header{background:#101020;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;position:sticky;top:0;z-index:10;border-bottom:1px solid #292943}
-.logo{font-size:27px;font-weight:bold;color:#a78bfa}
-nav{display:flex;gap:15px;flex-wrap:wrap}
-nav a{color:#ddd;text-decoration:none;font-size:13px}
-.hero{text-align:center;padding:85px 20px;background:radial-gradient(ellipse at top,#39246d,#080812 75%)}
-.hero h1{font-size:clamp(36px,7vw,58px);margin-bottom:18px}
-.hero h1 span{color:#a78bfa}
-.hero p{max-width:650px;margin:auto;color:#ccc;line-height:1.8}
-section{padding:65px 7%;text-align:center}
-h2{font-size:30px;margin-bottom:15px}
-.subtitle{color:#bbb;line-height:1.8;margin-bottom:30px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.card{background:#141426;border:1px solid #292943;border-radius:17px;padding:24px;text-align:left}
-.card h3{color:#b9a0ff;margin-bottom:12px}
-.card p{color:#bbb;font-size:14px;line-height:1.7}
-.symbol{font-size:34px;margin-bottom:12px}
-.btn{display:inline-block;background:#8b5cf6;color:white;border:0;border-radius:25px;padding:12px 21px;font-weight:bold;cursor:pointer;margin-top:15px;text-decoration:none}
-.dashboard,.wallet,.about{background:#101020}
-.tag{display:inline-block;background:#30205e;color:#c4b5fd;padding:6px 12px;border-radius:20px;font-size:11px;margin-top:15px}
-.number,.price{font-size:27px;color:#a78bfa;font-weight:bold;margin:15px 0}
-.plan-list{list-style:none;color:#ccc;line-height:2;font-size:14px}
-.featured{border-color:#8b5cf6}
-.about p{max-width:700px;margin:20px auto;color:#ccc;line-height:1.9}
-.whatsapp{background:#25b968}
-footer{text-align:center;padding:30px;color:#888;font-size:13px;line-height:2}
-.panel{display:none;min-height:75vh;padding:55px 6%;text-align:center}
-.panel.active{display:block}
-.panel h2{color:#b9a0ff}
-.toolbox{max-width:700px;margin:25px auto;padding:24px;background:#141426;border:1px solid #393052;border-radius:17px;text-align:left}
-textarea,select{width:100%;padding:14px;background:#080812;color:white;border:1px solid #514276;border-radius:10px;margin:12px 0;font-size:15px}
-textarea{min-height:130px}
-.output{background:#080812;border:1px solid #393052;border-radius:10px;padding:15px;margin-top:15px;min-height:70px;color:#ddd;white-space:pre-wrap;line-height:1.7;overflow-wrap:anywhere}
-.note{font-size:12px;color:#999;line-height:1.7;margin-top:20px}
-.back{background:#33334c}
-@media(max-width:600px){header,nav{justify-content:center}section{padding:48px 5%}}
-</style>
-</head>
-<body>
-<header>
-<div class="logo">ONEVERSE</div>
-<nav>
-<a href="#home" onclick="showMain()">Home</a>
-<a href="#dashboard" onclick="showMain()">Dashboard</a>
-<a href="#plans" onclick="showMain()">Membership</a>
-<a href="#wallet" onclick="showMain()">Wallet</a>
-<a href="#contact" onclick="showMain()">Support</a>
-</nav>
-</header>
-<main id="mainPage">
-<div class="hero" id="home">
-<h1>Welcome to <span>ONEVERSE</span></h1>
-<p>One Platform. Endless Possibilities. Explore AI, technology, creativity, education and digital business solutions.</p>
-<a href="#dashboard" class="btn">Enter Dashboard</a>
-</div>
-<section class="dashboard" id="dashboard">
-<h2>My Dashboard</h2>
-<p class="subtitle">Welcome to your digital universe.</p>
-<div class="grid">
-<div class="card"><div class="symbol">👤</div><h3>My Profile</h3><p>Manage your personal account.</p><button class="btn" onclick="openAccount()">My Account</button></div>
-<div class="card"><div class="symbol">💎</div><h3>My Wallet</h3><div class="number">0 Credits</div><p>Demo balance.</p><a href="#wallet" class="btn">Buy Credits</a></div>
-<div class="card"><div class="symbol">🤖</div><h3>AI Studio</h3><p>Explore five AI assistant tools.</p><button class="btn" onclick="openPanel('aiPanel')">Open AI Studio</button></div>
-<div class="card"><div class="symbol">🎨</div><h3>Creative Studio</h3><p>Design and branding workspace.</p><button class="btn" onclick="openPanel('creativePanel')">Open Studio</button></div>
-<div class="card"><div class="symbol">🎓</div><h3>Learning Academy</h3><p>Learn digital skills and technology.</p><button class="btn" onclick="openPanel('learnPanel')">Explore Courses</button></div>
-<div class="card"><div class="symbol">⚙️</div><h3>Account Settings</h3><p>Account assistance and support.</p><a href="#contact" class="btn">Get Support</a></div>
-</div>
-</section>
-<section class="about">
-<h2>About ONEVERSE</h2>
-<p>ONEVERSE is an all-in-one digital ecosystem bringing technology, creativity, artificial intelligence and business solutions together.</p>
-</section>
-<section id="plans">
-<h2>Membership Plans</h2>
-<p class="subtitle">Start free. Upgrade when you need more.</p>
-<div class="grid">
-<div class="card"><h3>FREE PLAN</h3><div class="price">Rs. 0</div><ul class="plan-list"><li>✓ Free account access</li><li>✓ Basic platform access</li><li>✓ Learning resources</li></ul><a class="btn" href="https://wa.me/923705895724?text=I%20want%20Free%20Membership">Get Started</a></div>
-<div class="card featured"><h3>PREMIUM MONTHLY</h3><div class="price">Rs. 499</div><ul class="plan-list"><li>✓ Advanced platform access</li><li>✓ Premium learning</li><li>✓ Priority support</li></ul><a class="btn" href="https://wa.me/923705895724?text=I%20want%20Premium%20Monthly">Choose Monthly</a></div>
-<div class="card"><h3>PREMIUM YEARLY</h3><div class="price">Rs. 4,999</div><ul class="plan-list"><li>✓ All premium benefits</li><li>✓ 12 months access</li><li>✓ Priority support</li></ul><a class="btn" href="https://wa.me/923705895724?text=I%20want%20Premium%20Yearly">Choose Yearly</a></div>
-</div>
-</section>
-<section class="wallet" id="wallet">
-<h2>ONEVERSE Wallet</h2>
-<p class="subtitle">Choose a credits package.</p>
-<div class="grid">
-<div class="card"><h3>Starter Pack</h3><div class="number">100 Credits</div><div class="price">Rs. 99</div><a class="btn" href="https://wa.me/923705895724?text=I%20want%20100%20Credits">Buy Credits</a></div>
-<div class="card"><h3>Value Pack</h3><div class="number">500 Credits</div><div class="price">Rs. 399</div><a class="btn" href="https://wa.me/923705895724?text=I%20want%20500%20Credits">Buy Credits</a></div>
-<div class="card featured"><h3>Pro Pack</h3><div class="number">1,000 Credits</div><div class="price">Rs. 699</div><a class="btn" href="https://wa.me/923705895724?text=I%20want%201000%20Credits">Buy Credits</a></div>
-<div class="card"><h3>Mega Pack</h3><div class="number">5,000 Credits</div><div class="price">Rs. 2,999</div><a class="btn" href="https://wa.me/923705895724?text=I%20want%205000%20Credits">Buy Credits</a></div>
-</div>
-</section>
-<section id="contact">
-<h2>Let's Connect</h2>
-<p class="subtitle">Have an idea or project? Talk to ONEVERSE.</p>
-<a class="btn whatsapp" href="https://wa.me/923705895724?text=Hello%20ONEVERSE" target="_blank">Chat on WhatsApp</a>
-</section>
-</main><div id="aiPanel" class="panel">
-<h2>🤖 ONEVERSE AI STUDIO</h2>
-<p class="subtitle">Your digital assistant workspace.</p>
-<button class="btn back" onclick="goBack()">← Back to Dashboard</button>
-<div class="grid" style="max-width:950px;margin:30px auto">
-<div class="card"><h3>💬 AI Chat</h3><p>Ask questions and explore ideas.</p><button class="btn" onclick="openTool('chat')">Open Chat</button></div>
-<div class="card"><h3>✍️ Content Writer</h3><p>Write captions and content.</p><button class="btn" onclick="openTool('writer')">Open Writer</button></div>
-<div class="card"><h3>🌐 Translator</h3><p>Translate text between languages.</p><button class="btn" onclick="openTool('translator')">Open Translator</button></div>
-<div class="card"><h3>💻 Code Helper</h3><p>Learn basic coding concepts.</p><button class="btn" onclick="openTool('code')">Open Code Helper</button></div>
-<div class="card"><h3>💡 Idea Generator</h3><p>Generate creative ideas.</p><button class="btn" onclick="openTool('ideas')">Generate Ideas</button></div>
-</div>
-</div>
-
-<div id="toolPanel" class="panel">
-<h2 id="toolTitle">AI Tool</h2>
-<div class="toolbox">
-<label>Enter your text or question:</label>
-<textarea id="toolInput" placeholder="Type here..."></textarea>
-<div id="languageArea" style="display:none">
-<label>Target language:</label>
-<select id="targetLanguage">
-<option>English</option><option>Urdu</option><option>Arabic</option><option>French</option><option>Spanish</option><option>Hindi</option>
-</select>
-</div>
-<button class="btn" id="generateButton" onclick="runDemo()">Generate</button>
-<h3 style="margin-top:25px;color:#b9a0ff">Result</h3>
-<div id="toolOutput" class="output">Your result will appear here.</div>
-</div>
-<button class="btn back" onclick="openPanel(toolBackPanel)">← Back</button>
-</div>
-
-<div id="creativePanel" class="panel">
-<h2>🎨 Creative Studio</h2>
-<p class="subtitle">Your creative workspace.</p>
-<div class="grid" style="max-width:850px;margin:25px auto">
-<div class="card"><h3>🎨 Logo Ideas</h3><p>Plan a memorable brand identity.</p><button class="btn" onclick="openTool('logo','creativePanel')">Open Logo Ideas</button></div>
-<div class="card"><h3>📱 Social Media</h3><p>Plan posts and captions.</p><button class="btn" onclick="openTool('social','creativePanel')">Open Social Media</button></div>
-<div class="card"><h3>🏷️ Branding</h3><p>Build a consistent brand style.</p><button class="btn" onclick="openTool('branding','creativePanel')">Open Branding</button></div>
-</div>
-<button class="btn back" onclick="goBack()">← Back to Dashboard</button>
-</div>
-
-<div id="learnPanel" class="panel">
-<h2>🎓 Learning Academy</h2>
-<p class="subtitle">Learn valuable digital skills.</p>
-<div class="grid" style="max-width:850px;margin:25px auto">
-<div class="card"><h3>🌐 HTML & CSS</h3><p>Learn how websites are built.</p><button class="btn" onclick="openTool('htmlcss','learnPanel')">Start Learning</button></div>
-<div class="card"><h3>⚡ JavaScript</h3><p>Learn interactive web development.</p><button class="btn" onclick="openTool('javascript','learnPanel')">Start Learning</button></div>
-<div class="card"><h3>🤖 AI Basics</h3><p>Understand artificial intelligence.</p><button class="btn" onclick="openTool('aibasics','learnPanel')">Start Learning</button></div>
-<div class="card"><h3>💼 Digital Business</h3><p>Explore online business fundamentals.</p><button class="btn" onclick="openTool('business','learnPanel')">Start Learning</button></div>
-</div>
-<button class="btn back" onclick="goBack()">← Back to Dashboard</button>
-</div>
-
-<footer>
-<p>© 2026 ONEVERSE. All rights reserved.</p>
-<p>One Platform. Endless Possibilities.</p>
-</footer>
 
 <script>
-let currentTool='chat';
-let toolBackPanel='aiPanel';
-function hideAll(){
-document.getElementById('mainPage').style.display='none';
-document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+const supabaseClient = supabase.createClient(
+  "https://fxxgeuhahpsqvopzphir.supabase.co",
+  "sb_publishable_oqjGZV5B_MxF2xKycsAvA_gdsqgPoG"
+);
+
+async function signup() {
+  const emailValue = document.getElementById("email").value.trim();
+  const passwordValue = document.getElementById("password").value;
+  const msg = document.getElementById("msg");
+
+  const { error } = await supabaseClient.auth.signUp({
+    email: emailValue,
+    password: passwordValue
+  });
+
+  msg.innerText = error
+    ? error.message
+    : "Account created, now tap Login";
 }
-function openPanel(id){
-hideAll();
-document.getElementById(id).classList.add('active');
-window.scrollTo(0,0);
+
+async function login() {
+  const emailValue = document.getElementById("email").value.trim();
+  const passwordValue = document.getElementById("password").value;
+  const msg = document.getElementById("msg");
+
+  const { error } = await supabaseClient.auth.signInWithPassword({
+    email: emailValue,
+    password: passwordValue
+  });
+
+  if (error) {
+    msg.innerText = error.message;
+  } else {
+    document.getElementById("authBox").style.display = "none";
+  }
 }
-function openTool(type,backPanel){
-currentTool=type;
-toolBackPanel=backPanel||'aiPanel';
-openPanel('toolPanel');
-const titles={chat:'💬 AI Chat Assistant',writer:'✍️ AI Content Writer',translator:'🌐 AI Translator',code:'💻 AI Code Helper',ideas:'💡 AI Idea Generator',logo:'🎨 AI Logo Ideas',social:'📱 AI Social Media',branding:'🏷️ AI Branding',htmlcss:'🌐 HTML & CSS Teacher',javascript:'⚡ JavaScript Teacher',aibasics:'🤖 AI Basics Teacher',business:'💼 Digital Business Teacher'};
-document.getElementById('toolTitle').textContent=titles[type];
-document.getElementById('toolInput').value='';
-document.getElementById('toolOutput').textContent='Your result will appear here.';
-document.getElementById('languageArea').style.display=type==='translator'?'block':'none';
-document.getElementById('toolInput').placeholder='Yahan likho... Lesson 1, sawal, ya topic';
-}
-async function runDemo(){
-const input=document.getElementById('toolInput').value.trim();
-const output=document.getElementById('toolOutput');
-const button=document.getElementById('generateButton');
-if(!input){output.textContent='Please enter some text first.';return;}
-const prompts={
-chat:input,
-writer:'Write high-quality, useful content about: '+input,
-translator:'Translate the following text into '+document.getElementById('targetLanguage').value+': '+input,
-code:'Help me solve this coding question. Explain step by step: '+input,
-ideas:'Generate creative and practical ideas about: '+input,
-logo:'Give 5 creative logo ideas for this brand: '+input+'. Tell symbol, colours and style. Also explain in Urdu.',
-social:'Write 3 social media posts with captions and hashtags about: '+input,
-branding:'Give a complete branding plan for this business: '+input+'. Suggest names, colours, slogan and style. Also explain in Urdu.',
-htmlcss:'You are a friendly HTML and CSS teacher for beginners. Teach step by step in simple English and Urdu with a small example: '+input,
-javascript:'You are a friendly JavaScript teacher for beginners. Teach step by step in simple English and Urdu with a small example: '+input,
-aibasics:'You are a friendly AI teacher for beginners. Teach step by step in simple English and Urdu with an example: '+input,
-business:'You are a friendly digital business teacher for beginners in Pakistan. Teach step by step in simple English and Urdu with an example: '+input
-};
-output.textContent='ONEVERSE AI is thinking...';
-button.disabled=true;
-button.textContent='Generating...';
-try{
-const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:prompts[currentTool]})});
-const data=await response.json();
-if(!response.ok){throw new Error(data.error||'AI connection failed');}
-output.innerHTML=formatText(data.reply||'No response received from AI.');
-}catch(error){
-output.textContent='Connection error: '+error.message;
-}finally{
-button.disabled=false;
-button.textContent='Generate';
-}
-}
-function formatText(text){
-let safe=text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-safe=safe.replace(/\*\*(.+?)\*\*/g,'<b style="color:#c4b5fd">$1</b>');
-safe=safe.replace(/^#{1,3}\s*(.+)$/gm,'<b style="color:#c4b5fd;font-size:17px">$1</b>');
-return safe;
-}
-function goBack(){
-document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-document.getElementById('mainPage').style.display='block';
-document.getElementById('dashboard').scrollIntoView();
-}
-function showMain(){
-document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-document.getElementById('mainPage').style.display='block';
-}
-</script> <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<div id="authBox" style="position:fixed;top:0;left:0;width:100vw;height:100dvh;background:#080812;color:white;display:flex;align-items:center;justify-content:center;z-index:99999;font-family:Arial;overflow:hidden">
-<div style="width:85%;max-width:350px;text-align:center">
-<div style="width:85%;max-width:350px;text-align:center">
-<h2>ONEVERSE</h2>
-<p style="color:#bbb;margin:10px 0 20px">Login to your account or create a new account</p>
-<input id="email" type="email" placeholder="Email address" style="width:100%;padding:14px;margin:6px 0;border-radius:10px;border:1px solid #333;background:#141426;color:white;box-sizing:border-box">
-<input id="password" type="password" placeholder="Password " style="width:100%;padding:14px;margin:6px 0;border-radius:10px;border:1px solid #333;background:#141426;color:white;box-sizing:border-box">
-<button onclick="login()" style="width:100%;padding:14px;margin-top:10px;border:0;border-radius:10px;background:#8b5cf6;color:white;font-weight:bold">Login</button>
-<button onclick="signup()" style="width:100%;padding:14px;margin-top:10px;border:1px solid #8b5cf6;border-radius:10px;background:transparent;color:white;font-weight:bold">Create Account</button>
-<p id="msg" style="color:#fbbf24;margin-top:15px"></p>
-</div></div>
-<script>
-const supabaseClient = supabase.createClient("https://fxxgeuhahpsqvopzphir.supabase.co","sb_publishable_oqjGJzV5B_MxF2xKycsAvA_gdsqgPoG");
-async function signup(){
- const {error}=await supabaseClient.auth.signUp({email:email.value,password:password.value});
- msg.innerText=error?error.message:"Account created, now tap Login"
-async function login(){
- const {error}=await supabaseClient.auth.signInWithPassword({email:email.value,password:password.value});
- if(error){msg.innerText=error.message}else{authBox.style.display="none"}
-}
-supabaseClient.auth.getSession().then(({data})=>{if(data.session)authBox.style.display="none"});
+
+supabaseClient.auth.getSession().then(({ data, error }) => {
+  if (data && data.session) {
+    document.getElementById("authBox").style.display = "none";
+  }
+});
+
+supabaseClient.auth.onAuthStateChange((event, session) => {
+  if (session) {
+    document.getElementById("authBox").style.display = "none";
+  }
+});
 </script>
-</body>
-</html>
