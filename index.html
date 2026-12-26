@@ -168,18 +168,18 @@ section{padding:48px 5%}
 <div id="toolOutput" class="output">Your result will appear here.</div>
 <p class="note">ONEVERSE AI response.</p>
 </div>
-<button class="btn back" onclick="openPanel('aiPanel')">← Back to AI Studio</button>
+<button class="btn back" id="toolBackBtn" onclick="openPanel(toolBackPanel)">← Back</button>
 </div>
 
 <div id="creativePanel" class="panel">
 <h2>🎨 Creative Studio</h2>
 <p class="subtitle">Your creative workspace.</p>
 <div class="grid" style="max-width:850px;margin:25px auto">
-<div class="card"><h3>Logo Ideas</h3><p>Plan a memorable brand identity.</p></div>
-<div class="card"><h3>Social Media</h3><p>Plan posts and captions.</p></div>
-<div class="card"><h3>Branding</h3><p>Build a consistent brand style.</p></div>
+<div class="card"><h3>🎨 Logo Ideas</h3><p>Plan a memorable brand identity.</p><button class="btn" onclick="openTool('logo','creativePanel')">Open Logo Ideas</button></div>
+<div class="card"><h3>📱 Social Media</h3><p>Plan posts and captions.</p><button class="btn" onclick="openTool('social','creativePanel')">Open Social Media</button></div>
+<div class="card"><h3>🏷️ Branding</h3><p>Build a consistent brand style.</p><button class="btn" onclick="openTool('branding','creativePanel')">Open Branding</button></div>
 </div>
-<p class="note">Design generation tools will be connected in a future release.</p>
+<p class="note">Powered by ONEVERSE AI.</p>
 <button class="btn back" onclick="goBack()">← Back to Dashboard</button>
 </div>
 
@@ -203,6 +203,7 @@ section{padding:48px 5%}
 
 <script>
 let currentTool='chat';
+let toolBackPanel='aiPanel';
 
 function hideAll(){
 document.getElementById('mainPage').style.display='none';
@@ -215,21 +216,32 @@ document.getElementById(id).classList.add('active');
 window.scrollTo(0,0);
 }
 
-function openTool(type){
+function openTool(type,backPanel){
 currentTool=type;
+toolBackPanel=backPanel||'aiPanel';
 openPanel('toolPanel');
 const titles={
 chat:'💬 AI Chat Assistant',
 writer:'✍️ AI Content Writer',
 translator:'🌐 AI Translator',
 code:'💻 AI Code Helper',
-ideas:'💡 AI Idea Generator'
+ideas:'💡 AI Idea Generator',
+logo:'🎨 AI Logo Ideas',
+social:'📱 AI Social Media',
+branding:'🏷️ AI Branding'
+};
+const placeholders={
+chat:'Ask a question...',
+writer:'Enter a topic for content...',
+logo:'Apne brand ya dukaan ka naam likho...',
+social:'Post ka topic likho...',
+branding:'Apne business ke baare me likho...'
 };
 document.getElementById('toolTitle').textContent=titles[type];
 document.getElementById('toolInput').value='';
 document.getElementById('toolOutput').textContent='Your result will appear here.';
 document.getElementById('languageArea').style.display=type==='translator'?'block':'none';
-document.getElementById('toolInput').placeholder=type==='chat'?'Ask a question...':type==='writer'?'Enter a topic for content...':'Enter your text or idea...';
+document.getElementById('toolInput').placeholder=placeholders[type]||'Enter your text or idea...';
 }
 
 async function runDemo(){
@@ -247,7 +259,10 @@ chat:input,
 writer:'Write high-quality, useful content about: '+input,
 translator:'Translate the following text into '+document.getElementById('targetLanguage').value+': '+input,
 code:'Help me solve this coding question. Explain step by step: '+input,
-ideas:'Generate creative and practical ideas about: '+input
+ideas:'Generate creative and practical ideas about: '+input,
+logo:'Give 5 creative logo ideas for this brand: '+input+'. For each idea tell the symbol, colours and style in simple words. Also explain in Urdu.',
+social:'Write 3 social media posts with captions and hashtags about: '+input+'. Make them attractive and easy.',
+branding:'Give a complete branding plan for this business: '+input+'. Suggest brand name ideas, colours, slogan and style. Also explain in Urdu.'
 };
 
 output.textContent='ONEVERSE AI is thinking...';
