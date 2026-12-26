@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://oneverseofficial.github.io/ONEVERSE/sitemap.xml
