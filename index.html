@@ -244,7 +244,7 @@ document.getElementById('mainPage').style.display='block';
 <p id="msg" style="color:#fbbf24;margin-top:15px"></p>
 </div></div>
 <script>
-const supabaseClient = supabase.createClient("YOUR_SUPABASE_URL","YOUR_SUPABASE_ANON_KEY");
+const supabaseClient = supabase.createClient("https://fxxgeuhahpsqvopzphir.supabase.co","sb_publishable_oqjGJzV5B_MxF2xKycsAvA_gdsqgPoG");
 async function signup(){
  const {error}=await supabaseClient.auth.signUp({email:email.value,password:password.value});
  msg.innerText=error?error.message:"Account ban gaya, ab Login dabao";
