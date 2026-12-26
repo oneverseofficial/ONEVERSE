@@ -27,7 +27,7 @@ export default {
     }
 
     try {
-      if (!env.GEMINI) {
+      if (!env.GEMINI_API_KEY) {
         return json({ error: "Gemini API key is missing" }, 500);
       }
 
@@ -51,7 +51,7 @@ export default {
         "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
         {
           method: "POST",
-          headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI },
+          headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
           body: JSON.stringify({ contents: formattedContents })
         }
       );
