@@ -232,6 +232,28 @@ function showMain(){
 document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
 document.getElementById('mainPage').style.display='block';
 }
+</script> <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<div id="authBox" style="position:fixed;inset:0;background:#080812;color:white;display:flex;align-items:center;justify-content:center;z-index:9999;font-family:Arial">
+<div style="width:85%;max-width:350px;text-align:center">
+<h2>ONEVERSE</h2>
+<p style="color:#bbb;margin:10px 0 20px">Login karo ya naya account banao</p>
+<input id="email" type="email" placeholder="Email likho" style="width:100%;padding:14px;margin:6px 0;border-radius:10px;border:1px solid #333;background:#141426;color:white;box-sizing:border-box">
+<input id="password" type="password" placeholder="Password likho" style="width:100%;padding:14px;margin:6px 0;border-radius:10px;border:1px solid #333;background:#141426;color:white;box-sizing:border-box">
+<button onclick="login()" style="width:100%;padding:14px;margin-top:10px;border:0;border-radius:10px;background:#8b5cf6;color:white;font-weight:bold">Login</button>
+<button onclick="signup()" style="width:100%;padding:14px;margin-top:10px;border:1px solid #8b5cf6;border-radius:10px;background:transparent;color:white;font-weight:bold">Naya Account Banao</button>
+<p id="msg" style="color:#fbbf24;margin-top:15px"></p>
+</div></div>
+<script>
+const supabaseClient = supabase.createClient("YOUR_SUPABASE_URL","YOUR_SUPABASE_ANON_KEY");
+async function signup(){
+ const {error}=await supabaseClient.auth.signUp({email:email.value,password:password.value});
+ msg.innerText=error?error.message:"Account ban gaya, ab Login dabao";
+}
+async function login(){
+ const {error}=await supabaseClient.auth.signInWithPassword({email:email.value,password:password.value});
+ if(error){msg.innerText=error.message}else{authBox.style.display="none"}
+}
+supabaseClient.auth.getSession().then(({data})=>{if(data.session)authBox.style.display="none"});
 </script>
 </body>
 </html>
