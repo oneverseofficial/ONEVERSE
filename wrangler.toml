@@ -1,6 +1,7 @@
 name = "oneverse-ai"
 main = "worker.js"
-compatibility_date = "2026-12-26"
+compatibility_date = "2025-01-01"
 
-[vars]
-APP_NAME = "ONEVERSE"
+[assets]
+directory = "."
+binding = "ASSETS"
