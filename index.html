@@ -233,7 +233,8 @@ document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
 document.getElementById('mainPage').style.display='block';
 }
 </script> <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<div id="authBox" style="position:fixed;inset:0;background:#080812;color:white;display:flex;align-items:center;justify-content:center;z-index:9999;font-family:Arial">
+<div id="authBox" style="position:fixed;top:0;left:0;width:100vw;height:100dvh;background:#080812;color:white;display:flex;align-items:center;justify-content:center;z-index:99999;font-family:Arial;overflow:hidden">
+<div style="width:85%;max-width:350px;text-align:center">
 <div style="width:85%;max-width:350px;text-align:center">
 <h2>ONEVERSE</h2>
 <p style="color:#bbb;margin:10px 0 20px">Login to your account or create a new account</p>
