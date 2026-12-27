@@ -267,6 +267,40 @@ supabaseClient.auth.getSession().then(({data})=>{if(data.session)document.getEle
   async function loadCredits(){const {data:{user}}=await supabaseClient.auth.getUser();if(!user)return;const {data}=await supabaseClient.from('profiles').select('credits').eq('id',user.id).single();if(data)document.getElementById('creditBalance').textContent=data.credits+' Credits';}
 supabaseClient.auth.onAuthStateChange(()=>loadCredits());
 loadCredits();
+</script><input type="file" id="ovPhoto" accept="image/*" hidden>
+<button id="ovPhotoBtn" style="position:fixed;left:14px;bottom:86px;z-index:9999;width:48px;height:48px;border-radius:50%;border:none;background:#7c3aed;color:#fff;font-size:22px;">📷</button>
+<img id="ovPreview" style="position:fixed;left:14px;bottom:142px;z-index:9999;width:64px;height:64px;object-fit:cover;border-radius:12px;display:none;">
+<script>
+let ovImage=null, ovType=null;
+const ovInput=document.getElementById('ovPhoto');
+document.getElementById('ovPhotoBtn').onclick=()=>ovInput.click();
+ovInput.onchange=()=>{
+  const f=ovInput.files[0]; if(!f) return;
+  ovType=f.type;
+  const r=new FileReader();
+  r.onload=()=>{
+    ovImage=r.result.split(',')[1];
+    const p=document.getElementById('ovPreview');
+    p.src=r.result; p.style.display='block';
+  };
+  r.readAsDataURL(f);
+};
+const ovFetch=window.fetch;
+window.fetch=async(...args)=>{
+  try{
+    if(ovImage && args[1] && typeof args[1].body==='string'){
+      const data=JSON.parse(args[1].body);
+      if(Array.isArray(data.contents) && data.contents.length){
+        const last=data.contents[data.contents.length-1];
+        last.image=ovImage; last.imageType=ovType;
+        args[1].body=JSON.stringify(data);
+        ovImage=null;
+        document.getElementById('ovPreview').style.display='none';
+      }
+    }
+  }catch(e){}
+  return ovFetch(...args);
+};
 </script>
 </body>
 </html>
