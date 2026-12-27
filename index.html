@@ -302,5 +302,19 @@ window.fetch=async(...args)=>{
   return ovFetch(...args);
 };
 </script>
+  <script>
+setInterval(()=>{
+  const box=document.querySelector('textarea,input[type="text"]');
+  const btn=document.getElementById('ovPhotoBtn');
+  if(!box||!btn||btn.dataset.inside) return;
+  const parent=box.parentElement;
+  parent.style.position='relative';
+  btn.dataset.inside='1';
+  btn.style.cssText='position:absolute;right:10px;bottom:10px;z-index:9999;width:40px;height:40px;border-radius:50%;border:none;background:transparent;font-size:22px;';
+  parent.appendChild(btn);
+  box.style.borderRadius='28px';
+  box.style.paddingRight='56px';
+},500);
+  </script>
 </body>
 </html>
