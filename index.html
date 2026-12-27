@@ -70,7 +70,7 @@ textarea{min-height:130px}
 <p class="subtitle">Welcome to your digital universe.</p>
 <div class="grid">
 <div class="card"><div class="symbol">👤</div><h3>My Profile</h3><p>Manage your personal account.</p><button class="btn" onclick="openAccount()">My Account</button></div>
-<div class="card"><div class="symbol">💎</div><h3>My Wallet</h3><div class="number">0 Credits</div><p>Demo balance.</p><a href="#wallet" class="btn">Buy Credits</a></div>
+<div class="card"><div class="symbol">💎</div><h3>My Wallet</h3><div class="number" id="creditBalance">0 Credits</div><p>Demo balance.</p><a href="#wallet" class="btn">Buy Credits</a></div>
 <div class="card"><div class="symbol">🤖</div><h3>AI Studio</h3><p>Explore five AI assistant tools.</p><button class="btn" onclick="openPanel('aiPanel')">Open AI Studio</button></div>
 <div class="card"><div class="symbol">🎨</div><h3>Creative Studio</h3><p>Design and branding workspace.</p><button class="btn" onclick="openPanel('creativePanel')">Open Studio</button></div>
 <div class="card"><div class="symbol">🎓</div><h3>Learning Academy</h3><p>Learn digital skills and technology.</p><button class="btn" onclick="openPanel('learnPanel')">Explore Courses</button></div>
@@ -264,6 +264,9 @@ const {error}=await supabaseClient.auth.signInWithPassword({email:email,password
 if(error){msg.innerText=error.message}else{document.getElementById('authBox').style.display="none"}
 }
 supabaseClient.auth.getSession().then(({data})=>{if(data.session)document.getElementById('authBox').style.display="none"});
+  async function loadCredits(){const {data:{user}}=await http://supabaseClient.auth.getUser();if(!user)return;const {data}=await http://supabaseClient.from('profiles').select('credits').eq('id',user.id).single();if(data)document.getElementById('creditBalance').textContent=data.credits+' Credits';}
+supabaseClient.auth.onAuthStateChange(()=>loadCredits());
+loadCredits();
 </script>
 </body>
 </html>
