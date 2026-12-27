@@ -264,7 +264,7 @@ const {error}=await supabaseClient.auth.signInWithPassword({email:email,password
 if(error){msg.innerText=error.message}else{document.getElementById('authBox').style.display="none"}
 }
 supabaseClient.auth.getSession().then(({data})=>{if(data.session)document.getElementById('authBox').style.display="none"});
-  async function loadCredits(){const {data:{user}}=await http://supabaseClient.auth.getUser();if(!user)return;const {data}=await http://supabaseClient.from('profiles').select('credits').eq('id',user.id).single();if(data)document.getElementById('creditBalance').textContent=data.credits+' Credits';}
+  async function loadCredits(){const {data:{user}}=await supabaseClient.auth.getUser();if(!user)return;const {data}=await supabaseClient.from('profiles').select('credits').eq('id',user.id).single();if(data)document.getElementById('creditBalance').textContent=data.credits+' Credits';}
 supabaseClient.auth.onAuthStateChange(()=>loadCredits());
 loadCredits();
 </script>
