@@ -42,10 +42,21 @@ export default {
         return json({ error: "Message is required" }, 400);
       }
 
-      const formattedContents = contents.map(item => ({
-        role: item.role === "assistant" || item.role === "model" ? "model" : "user",
-        parts: [{ text: typeof item.content === "string" ? item.content : item.parts?.[0]?.text || item.text || "" }]
-      }));
+const formattedContents = contents.map(item => {
+  const parts = [{ text: typeof item.content === "string" ? item.content : "" }];
+  if (item.image) {
+    parts.push({
+      inline_data: {
+        mime_type: item.imageType || "image/jpeg",
+        data: item.image
+      }
+    });
+  }
+  return {
+    role: item.role === "assistant" || item.role === "model" ? "model" : "user",
+    parts
+  };
+});
 
       const systemInstruction = {
         parts: [{ text: "You are ONEVERSE AI, a friendly teacher for Pakistani students. Answer clearly and neatly. For study questions: first give a short definition in simple English with the main word in bold, then write 'Urdu me:' and explain in Urdu script, then give an Example, then list main points as a numbered list with Urdu meanings. Keep answers short, clear and easy. If the user writes in Urdu or Roman Urdu, reply in the same language. Use bold for headings. Do not write very long answers." }]
