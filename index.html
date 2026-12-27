@@ -302,21 +302,6 @@ window.fetch=async(...args)=>{
   return ovFetch(...args);
 };
 </script>
-  <script>
-setInterval(()=>{
-  const box=document.querySelector('textarea,input[type="text"]');
-  const btn=document.getElementById('ovPhotoBtn');
-  if(!box||!btn||btn.dataset.inside) return;
-  const parent=box.parentElement;
-  parent.style.position='relative';
-  btn.dataset.inside='1';
-  btn.style.cssText='position:absolute;right:10px;bottom:10px;z-index:9999;width:40px;height:40px;border-radius:50%;border:none;background:transparent;font-size:22px;';
-  parent.appendChild(btn);
-  box.style.borderRadius='28px';
-  box.style.paddingRight='56px';
-},500);
-  </script>
-  </script>
 <div id="ovBar" style="position:fixed;left:8px;right:8px;bottom:10px;z-index:99999;display:none;align-items:center;gap:8px;"><div style="flex:1;display:flex;align-items:center;background:#fff;border-radius:28px;padding:6px 12px;box-shadow:0 2px 8px rgba(0,0,0,.25);"><span style="font-size:24px;">😊</span><input id="ovMsg" placeholder="Message" style="flex:1;border:none;outline:none;font-size:17px;padding:10px 8px;background:transparent;color:#111;"><span id="ovClip" style="font-size:22px;padding:0 8px;cursor:pointer;">📎</span><span id="ovCam" style="font-size:22px;padding:0 4px;cursor:pointer;">📷</span></div><button id="ovSend" style="width:52px;height:52px;border-radius:50%;border:none;background:#00a884;color:#fff;font-size:22px;">➤</button></div>
 <script>
 const ovBar=document.getElementById('ovBar');
@@ -325,6 +310,19 @@ document.getElementById('ovClip').onclick=()=>document.getElementById('ovPhoto')
 document.getElementById('ovSend').onclick=()=>{const box=document.querySelector('textarea');const msg=document.getElementById('ovMsg');if(!box)return;box.value=msg.value;box.dispatchEvent(new Event('input',{bubbles:true}));msg.value='';const gen=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()==='Generate');if(gen)gen.click();};
 document.getElementById('ovMsg').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('ovSend').click();});
 setInterval(()=>{const gen=[...document.querySelectorAll('button')].some(b=>b.textContent.trim()==='Generate'&&b.offsetParent!==null);ovBar.style.display=gen?'flex':'none';const old=document.getElementById('ovPhotoBtn');if(old)old.style.display='none';},500);
+  </script>
+  <script>
+setInterval(()=>{
+  document.querySelectorAll('img').forEach(i=>{
+    const r=i.getBoundingClientRect();
+    if(r.left<40 && r.width<120 && r.top>200) i.style.display='none';
+  });
+  const old=document.getElementById('ovPhotoBtn');
+  if(old) old.style.display='none';
+  const bar=document.getElementById('ovBar');
+  const box=document.querySelector('textarea');
+  if(bar&&box) bar.style.display=box.offsetParent!==null?'flex':'none';
+},500);
   </script>
 </body>
 </html>
